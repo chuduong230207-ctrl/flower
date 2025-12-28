@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Duong's Florist | Trao Gửi Yêu Thương</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Style -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Script -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container nav-content">
+            <a href="#" class="logo">The Duong's Florist</a>
+
+            <nav class="nav-links">
+                <a href="#home" class="active">Trang Chủ</a>
+                <a href="#shop">Sản Phẩm</a>
+                <a href="#about">Về Chúng Tôi</a>
+                <a href="#contact">Liên Hệ</a>
+            </nav>
+
+            <div class="nav-icons">
+                <button class="icon-btn search-trigger"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button class="icon-btn" onclick="toggleCart()">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-badge" class="badge">0</span>
+                </button>
+            </div>
+        </div>
+        <div id="search-bar" class="search-bar">
+            <div class="container">
+                <input type="text" id="search-input" placeholder="Tìm kiếm sản phẩm...">
+                <button onclick="toggleSearch()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Bloom Your Life</h1>
+                <p>Nơi cảm xúc được gửi gắm qua từng cánh hoa. Thiết kế tinh tế, giao hàng tận tâm.</p>
+                <a href="#shop" class="btn btn-primary hero-btn">Khám Phá Ngay</a>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="container">
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fa-solid fa-truck-fast feature-icon"></i>
+                    <h4>Giao Hỏa Tốc 60'</h4>
+                    <p style="font-size: 0.9rem; color: #64748b; margin-top: 10px;">Miễn phí giao hàng nội thành cho đơn
+                        từ 500k</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-award feature-icon"></i>
+                    <h4>Hoa Tươi Premium</h4>
+                    <p style="font-size: 0.9rem; color: #64748b; margin-top: 10px;">Cam kết hoa tươi mới nhập mỗi ngày
+                        100%</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-gift feature-icon"></i>
+                    <h4>Quà Tặng Kèm</h4>
+                    <p style="font-size: 0.9rem; color: #64748b; margin-top: 10px;">Tặng thiệp & banner thiết kế riêng
+                        miễn phí</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Shop -->
+        <section id="shop" class="section container">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-size: 3rem; margin-bottom: 15px;">Bộ Sưu Tập Mới</h2>
+                <div class="filter-bar" id="filter-container">
+                    <button class="filter-btn active" data-filter="all">Tất Cả</button>
+                    <button class="filter-btn" data-filter="sinh-nhat">Sinh Nhật</button>
+                    <button class="filter-btn" data-filter="khai-truong">Khai Trương</button>
+                    <button class="filter-btn" data-filter="tinh-yeu">Tình Yêu</button>
+                </div>
+            </div>
+
+            <div id="product-list" class="product-grid">
+                <!-- Products render here -->
+            </div>
+        </section>
+
+        <!-- About Us -->
+        <section id="about" class="section" style="background: var(--light);">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=800&q=80"
+                            alt="About Us">
+                    </div>
+                    <div class="about-text">
+                        <div style="color: var(--primary); font-weight: bold; margin-bottom: 10px;">CÂU CHUYỆN CỦA CHÚNG
+                            TÔI
+                        </div>
+                        <h3>Hơn Cả Những Bông Hoa</h3>
+                        <p style="color: var(--gray); margin-bottom: 20px;">Được thành lập từ năm 2015, The Duong's
+                            Florist
+                            không chỉ là một tiệm hoa, mà là nơi chúng tôi kể những câu chuyện tình yêu và cuộc sống
+                            thông
+                            qua ngôn ngữ của các loài hoa. Chúng tôi tin rằng mỗi đóa hoa đều mang một linh hồn và sứ
+                            mệnh
+                            riêng.</p>
+                        <p style="color: var(--gray);">Với đội ngũ florist giàu kinh nghiệm và đam mê, chúng tôi cam kết
+                            mang đến những tác phẩm nghệ thuật hoa tươi độc đáo, tinh tế và tràn đầy cảm xúc nhất cho
+                            khách
+                            hàng.</p>
+
+                        <div class="about-stats">
+                            <div class="stat-item">
+                                <h4>5000+</h4>
+                                <p style="font-size: 0.9rem;">Khách Hàng</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>8+</h4>
+                                <p style="font-size: 0.9rem;">Năm Kinh Nghiệm</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>100%</h4>
+                                <p style="font-size: 0.9rem;">Hài Lòng</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us -->
+        <section id="contact" class="section container">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Liên Hệ Với Chúng Tôi</h2>
+                <p style="color: var(--gray);">Chúng tôi luôn sẵn sàng lắng nghe và tư vấn cho bạn</p>
+            </div>
+
+            <div class="contact-container">
+                <!-- Info -->
+                <div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <h5 style="font-size: 1.1rem; margin-bottom: 5px;">Địa Chỉ</h5>
+                            <p style="color: var(--gray); font-size: 0.9rem;">123 Đường Láng, Đống Đa, Hà Nội</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <h5 style="font-size: 1.1rem; margin-bottom: 5px;">Hotline</h5>
+                            <p style="color: var(--gray); font-size: 0.9rem;">090 123 4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <h5 style="font-size: 1.1rem; margin-bottom: 5px;">Email</h5>
+                            <p style="color: var(--gray); font-size: 0.9rem;">support@duongflorist.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <h5 style="font-size: 1.1rem; margin-bottom: 5px;">Giờ Mở Cửa</h5>
+                            <p style="color: var(--gray); font-size: 0.9rem;">8:00 - 21:00 (Hàng ngày)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <form onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã liên hệ!');">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <input type="text" placeholder="Họ và tên" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email của bạn" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Chủ đề" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Nội dung tin nhắn..." class="form-input" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Gửi Tin Nhắn</button>
+                </form>
+            </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: var(--dark); color: white; padding: 60px 0; margin-top: 80px;">
+        <div class="container"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px;">
+            <div>
+                <h3 class="logo" style="color: white; margin-bottom: 20px;">The Duong's.</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem;">Trao gửi yêu thương qua những bó hoa tươi thắm nhất.</p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 20px;">Liên Hệ</h4>
+                <ul style="color: #94a3b8; font-size: 0.9rem; display: flex; flex-direction: column; gap: 10px;">
+                    <li><i class="fa-solid fa-location-dot" style="margin-right: 10px; color: var(--primary);"></i> 123
+                        Đường Láng, Hà Nội</li>
+                    <li><i class="fa-solid fa-phone" style="margin-right: 10px; color: var(--primary);"></i> 090 123
+                        4567</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()">
+        <div class="cart-sidebar" onclick="event.stopPropagation()">
+            <div class="cart-header">
+                <h3>Giỏ Hàng (<span id="cart-count-header">0</span>)</h3>
+                <button onclick="toggleCart()" style="font-size: 1.5rem;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="cart-items" class="cart-items">
+                <!-- Items -->
+            </div>
+            <div class="cart-footer">
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 20px; font-weight: 700; font-size: 1.2rem;">
+                    <span>Tổng cộng:</span>
+                    <span id="cart-total" style="color: var(--primary);">0đ</span>
+                </div>
+                <button onclick="openCheckout()" class="btn btn-primary" style="width: 100%;">Thanh Toán Ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="product-modal" class="modal" onclick="closeModal('product-modal')">
+        <div class="modal-content" style="display: flex; gap: 30px; max-width: 800px;"
+            onclick="event.stopPropagation()">
+            <div style="flex: 1;">
+                <img id="modal-img" src="" style="width: 100%; height: 300px; object-fit: cover; border-radius: 15px;">
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                <h2 id="modal-title" style="margin-bottom: 10px;">Name</h2>
+                <p id="modal-price"
+                    style="font-size: 1.5rem; color: var(--primary); font-weight: bold; margin-bottom: 20px;">0đ</p>
+                <p id="modal-desc" style="color: var(--gray); margin-bottom: 30px; font-style: italic;">Desc</p>
+                <div style="display: flex; gap: 10px;">
+                    <button id="modal-add-btn" class="btn btn-primary" style="flex: 1;">Thêm Vào Giỏ</button>
+                    <button class="btn btn-outline" onclick="closeModal('product-modal')">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal" onclick="closeModal('checkout-modal')">
+        <div class="modal-content" style="max-width: 500px;" onclick="event.stopPropagation()">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h3 style="margin-bottom: 10px;">Thanh Toán Đơn Hàng</h3>
+                <p style="color: var(--gray);">Vui lòng chọn phương thức thanh toán</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="payment-tabs">
+                <div class="payment-tab active" onclick="selectPayment('qr')">
+                    <i class="fa-solid fa-qrcode"></i> QR Code
+                </div>
+                <div class="payment-tab" onclick="selectPayment('cod')">
+                    <i class="fa-solid fa-money-bill-wave"></i> Tiền Mặt
+                </div>
+                <div class="payment-tab" onclick="selectPayment('momo')">
+                    <i class="fa-solid fa-wallet"></i> Momo
+                </div>
+            </div>
+
+            k<!-- Content: QR -->
+            <div id="pay-qr" class="payment-details active" style="text-align: center;">
+                <p style="margin-bottom: 15px; font-weight: 500;">Quét mã VietQR để chuyển khoản:</p>
+                <div
+                    style="border: 2px dashed #cbd5e1; padding: 15px; border-radius: 15px; margin-bottom: 20px; display: inline-block;">
+                    <img id="qr-code" src="" alt="QR Code" width="180">
+                </div>
+            </div>
+
+            <!-- Content: COD -->
+            <div id="pay-cod" class="payment-details" style="text-align: center; padding: 20px 0;">
+                <div
+                    style="width: 80px; height: 80px; background: #ecfdf5; color: #059669; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2rem;">
+                    <i class="fa-solid fa-truck"></i>
+                </div>
+                <p style="font-weight: 500; margin-bottom: 10px;">Thanh toán khi nhận hàng (COD)</p>
+                <p style="color: var(--gray); font-size: 0.9rem;">Bạn sẽ thanh toán tiền mặt cho shipper ngay khi nhận
+                    được
+                    hoa.</p>
+            </div>
+
+            <!-- Content: Momo -->
+            <div id="pay-momo" class="payment-details" style="text-align: center;">
+                <p style="margin-bottom: 15px; font-weight: 500;">Quét mã để thanh toán qua Momo:</p>
+                <div
+                    style="border: 2px solid #a50064; padding: 15px; border-radius: 15px; margin-bottom: 20px; display: inline-block; background: #fff0f6;">
+                    <img src="https://upload.wikimedia.org/wikipedia/vi/f/fe/MoMo_Logo.png" alt="Momo Placeholder"
+                        width="180" style="opacity: 0.5;">
+                    <p style="font-size: 0.8rem; margin-top: 5px; color: #a50064;">(Mô phỏng QR Momo)</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <button onclick="finishOrder()" class="btn btn-primary" style="width: 100%;">Xác Nhận Đặt Hàng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check" style="color: #4ade80;"></i>
+        <span id="toast-msg">Thành công!</span>
+    </div>
+
+</body>
+
+</html>
